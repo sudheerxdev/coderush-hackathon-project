@@ -59,6 +59,18 @@ This is the quickest production path for this repository:
 - The backend health check path is `/health`.
 - Minimal cloud dependencies are in `requirements-minimal.txt`.
 
+### Large model files
+
+The two model artifacts in `backend/models/resnet50_models/` are large enough that the repository should use Git LFS before the first push. Run:
+
+```bash
+git lfs install
+git lfs track "*.keras" "*.tflite"
+git add .gitattributes
+```
+
+Then re-add the model files so Git stores them as LFS pointers instead of raw blobs.
+
 ---
 
 ## Environment Setup
