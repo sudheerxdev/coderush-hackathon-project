@@ -206,6 +206,10 @@ frontend/dist/
 .cursorignore
 .cursorindexingignore
 
+# Keep frontend source lib files tracked (overrides generic Python lib/ rule)
+!frontend/src/lib/
+!frontend/src/lib/**
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
