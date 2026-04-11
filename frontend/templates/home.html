@@ -1,0 +1,1144 @@
+{% extends "base.html" %}
+
+{% block title %} Disease Prediction System{% endblock %}
+
+{% block content %}
+<section class="hero-slab mb-4 mb-lg-5 animate-fade-in">
+    <div class="hero-slab__content">
+        <div class="eyebrow-pill mb-3">
+            <i class="fas fa-flask me-2"></i>Hackathon demo · Bayesian + ML reasoning
+        </div>
+        <h1 class="display-5 fw-bold mb-3">Disease prediction that feels like a product, not a prototype.</h1>
+        <p class="lead hero-lead mb-4">
+            Pick a condition, add symptoms, and review a polished risk summary with Bayesian scoring, symptom gaps,
+            and a downloadable report.
+        </p>
+
+        <div class="hero-metrics">
+            <div class="metric-card">
+                <span class="metric-card__label">Models</span>
+                <strong>ML + Bayesian</strong>
+            </div>
+            <div class="metric-card">
+                <span class="metric-card__label">Modes</span>
+                <strong>Desktop + Mobile</strong>
+            </div>
+            <div class="metric-card">
+                <span class="metric-card__label">Output</span>
+                <strong>PDF + AI guidance</strong>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slab__panel">
+        <div class="hero-glass-card">
+            <div class="hero-glass-card__top">
+                <span class="status-dot"></span>
+                <span>Live prediction workspace</span>
+            </div>
+            <div class="hero-glass-card__body">
+                <div class="hero-glass-card__label">Current focus</div>
+                <div class="hero-glass-card__value">Symptom triage and risk explanation</div>
+                <p class="hero-glass-card__text mb-0">
+                    Clean visual hierarchy, clear call-to-action, and a result panel built for demo screens.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card page-card mb-4 mb-lg-5">
+    <div class="card-body p-4 p-lg-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+            <div>
+                <p class="section-kicker mb-1">Problem statement</p>
+                <h2 class="card-title h4 mb-0">What problem does this platform solve?</h2>
+            </div>
+            <span class="section-chip section-chip--accent">Judge-friendly summary</span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="contact-item h-100">
+                    <div class="contact-item__icon contact-item__icon--blue"><i class="fas fa-triangle-exclamation"></i></div>
+                    <div class="contact-item__body">
+                        <strong class="d-block mb-1">The problem</strong>
+                        <p class="mb-0 text-muted">People often face disease signals in fragments: symptoms, test results, images, and risk indicators are scattered across different tools. That makes it hard to estimate risk quickly and even harder to explain why a result matters.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="contact-item h-100">
+                    <div class="contact-item__icon contact-item__icon--dark"><i class="fas fa-lightbulb"></i></div>
+                    <div class="contact-item__body">
+                        <strong class="d-block mb-1">What our platform solves</strong>
+                        <p class="mb-0 text-muted">Disease Predictor brings those signals into one explainable workflow, combining Bayesian scoring, ML image analysis, AI guidance, and downloadable reports so users and judges can understand both the result and the reasoning behind it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card page-card mb-4 mb-lg-5">
+    <div class="card-body p-4 p-lg-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+            <div>
+                <p class="section-kicker mb-1">Smart automation</p>
+                <h2 class="card-title h4 mb-0">AI report intake and triage</h2>
+            </div>
+            <span class="section-chip">24h hackathon MVP</span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <label for="report-text" class="form-label fw-semibold">Paste report text (optional)</label>
+                <textarea id="report-text" class="form-control" rows="4" placeholder="Paste lab notes, discharge summary, or doctor observations here..."></textarea>
+            </div>
+            <div class="col-lg-4">
+                <label for="report-file" class="form-label fw-semibold">Upload report file</label>
+                <input id="report-file" type="file" class="form-control" accept=".txt,.csv,.json,.md,.pdf,.png,.jpg,.jpeg,.webp,.bmp">
+                <small class="text-muted d-block mt-2">Supports text, PDF (if parser available), and image OCR (if OCR libs installed).</small>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-lg-6">
+                <label for="case-image" class="form-label fw-semibold">Upload clinical image</label>
+                <input id="case-image" type="file" class="form-control" accept="image/*">
+                <small class="text-muted d-block mt-2">Optional eye or skin image for multimodal analysis.</small>
+            </div>
+            <div class="col-lg-6">
+                <label for="case-image-type" class="form-label fw-semibold">Image model</label>
+                <select id="case-image-type" class="form-select">
+                    <option value="eyes">Eyes</option>
+                    <option value="skin">Skin</option>
+                </select>
+                <small class="text-muted d-block mt-2">Choose the model that best matches the uploaded image.</small>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-outline-primary" id="analyze-report-btn" type="button" onclick="analyzeReportIntake()">
+                <span class="btn-spinner spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <i class="fas fa-file-waveform me-2"></i><span class="btn-label">Analyze report</span>
+            </button>
+            <button class="btn btn-outline-secondary" type="button" onclick="applyIntakeSuggestions()">
+                <i class="fas fa-wand-magic-sparkles me-2"></i>Apply suggestions
+            </button>
+        </div>
+
+        <div class="demo-presets mt-3">
+            <span class="demo-presets__label">One-click demo cases</span>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                <button class="btn btn-sm btn-demo-case" type="button" onclick="loadDemoCase('diabetes')">Diabetes intake</button>
+                <button class="btn btn-sm btn-demo-case" type="button" onclick="loadDemoCase('respiratory')">Respiratory red-flag</button>
+                <button class="btn btn-sm btn-demo-case" type="button" onclick="loadDemoCase('skin')">Skin lesion case</button>
+            </div>
+            <div class="mt-3">
+                <button id="start-demo-btn" class="btn btn-demo-primary" type="button" onclick="startJudgeDemo()">
+                    <i class="fas fa-play me-2"></i>Start judge demo
+                </button>
+            </div>
+        </div>
+
+        <div id="report-intake-result" class="alert alert-info mt-3 mb-0" style="display:none;"></div>
+        <div id="case-summary-card" class="case-summary-card mt-3" style="display:none;"></div>
+        <div id="demo-toast" class="demo-toast" aria-live="polite" aria-atomic="true"></div>
+    </div>
+</section>
+
+<div class="row g-4 align-items-stretch">
+    <div class="col-12 col-xl-5">
+        <div class="stacked-panel h-100">
+            <div class="stacked-panel__header">
+                <div>
+                    <p class="section-kicker mb-1">1. Input</p>
+                    <h2 class="section-title mb-0">Build the clinical picture</h2>
+                </div>
+                <span class="section-chip">Demo-ready</span>
+            </div>
+
+            <div class="stacked-panel__body">
+                <div class="field-group">
+                    <label for="disease-select" class="form-label">
+                        <i class="fas fa-disease me-1"></i> Select disease
+                    </label>
+                    <select id="disease-select" class="form-select form-select-lg">
+                        {% for disease in diseases %}
+                        <option value="{{ disease }}">{{ disease }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="age-input" class="form-label">
+                        <i class="fas fa-user-clock me-1"></i> Patient age
+                    </label>
+                    <input type="number" id="age-input" class="form-control form-control-lg"
+                        placeholder="Enter age (e.g. 45)" min="1" max="120">
+                </div>
+
+                <div class="dual-slider-grid">
+                    <div class="field-group">
+                        <label for="height-input" class="form-label">
+                            <i class="fas fa-ruler-vertical me-1"></i> Height
+                        </label>
+                        <input type="range" id="height-input" class="form-range"
+                            value="170" min="50" max="280" step="1" oninput="updateHeight(this.value)">
+                        <div class="slider-readout"><span id="height-value">170</span> cm</div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="weight-input" class="form-label">
+                            <i class="fas fa-weight-scale me-1"></i> Weight
+                        </label>
+                        <input type="range" id="weight-input" class="form-range"
+                            value="60" min="2" max="170" step="1" oninput="updateWeight(this.value)">
+                        <div class="slider-readout"><span id="weight-value">60</span> kg</div>
+                    </div>
+                </div>
+
+                <div class="bmi-strip" id="bmi-box">
+                    <div>
+                        <span class="bmi-strip__label">BMI snapshot</span>
+                        <div class="bmi-strip__value"><strong id="bmi-value">—</strong> <span id="bmi-category" class="badge ms-2"></span></div>
+                    </div>
+                    <div class="bmi-strip__hint">Used as contextual input for the demo workflow</div>
+                </div>
+
+                <div class="field-group">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="form-label mb-0">
+                            <i class="fas fa-list-check me-1"></i> Symptoms
+                        </label>
+                        <span id="symptom-count" class="section-chip section-chip--soft">0 selected</span>
+                    </div>
+                    <div class="symptoms-grid" id="symptoms-container">
+                        <p class="text-muted text-center py-4 mb-0">Select a disease to see symptoms</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100 cta-button" id="predict-btn" onclick="predictDisease()">
+                    <i class="fas fa-sparkles me-2"></i>Generate prediction
+                </button>
+
+                <div class="support-note mt-3">
+                    <i class="fas fa-circle-info me-2"></i>
+                    Use this workspace as a guided demo. The UI is structured for screenshots, walkthroughs, and PR review.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-7">
+        <div class="stacked-panel h-100 prediction-results-card">
+            <div class="stacked-panel__header">
+                <div>
+                    <p class="section-kicker mb-1">2. Output</p>
+                    <h2 class="section-title mb-0">Prediction panel</h2>
+                </div>
+                <span class="section-chip section-chip--accent">Result summary</span>
+            </div>
+
+            <div class="stacked-panel__body">
+                <div class="text-center py-5" id="loading" style="display: none;">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted mb-0">Analyzing symptoms and building the report...</p>
+                </div>
+
+                <div id="results-container" style="display: none;">
+                    <div class="result-grid">
+                        <div class="result-card result-card--hero">
+                            <p class="result-card__label mb-1"><i class="fas fa-brain me-1"></i> ML probability</p>
+                            <div class="result-card__value display-5" id="ml-probability">--</div>
+                            <p class="result-card__caption mb-0">Raw model output</p>
+                        </div>
+
+                        <div class="result-card">
+                            <p class="result-card__label mb-2"><i class="fas fa-chart-simple me-1"></i> Risk assessment</p>
+                            <span class="badge fs-6 py-2 px-3" id="risk-badge">--</span>
+                            <p class="mt-3 mb-0 text-muted small" id="risk-description">--</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card mt-3" id="missing-symptoms-card" style="display: none;">
+                        <p class="result-card__label mb-3"><i class="fas fa-clipboard-check me-1"></i> Missing key symptoms</p>
+                        <div id="missing-symptoms-list" class="list-group list-group-flush bg-transparent"></div>
+                        <p class="text-muted small mt-2 mb-0">
+                            Symptoms commonly associated with this disease that were not selected.
+                        </p>
+                    </div>
+
+                    <div class="result-card mt-3">
+                        <p class="result-card__label mb-3"><i class="fas fa-calculator me-1"></i> Bayesian analysis</p>
+
+                        <div class="analysis-row">
+                            <div class="analysis-row__head">
+                                <small>Prior probability</small>
+                                <small class="fw-bold" id="prior-value">--</small>
+                            </div>
+                            <div class="progress progress-soft">
+                                <div class="progress-bar bg-info" id="prior-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-row">
+                            <div class="analysis-row__head">
+                                <small>Likelihood</small>
+                                <small class="fw-bold" id="likelihood-value">--</small>
+                            </div>
+                            <div class="progress progress-soft">
+                                <div class="progress-bar bg-warning" id="likelihood-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-row mb-0">
+                            <div class="analysis-row__head">
+                                <small class="fw-bold">Posterior probability</small>
+                                <small class="fw-bold text-primary" id="posterior-value">--</small>
+                            </div>
+                            <div class="progress progress-soft">
+                                <div class="progress-bar" id="posterior-bar" style="width: 0%; background: linear-gradient(90deg, #22c55e 0%, #06b6d4 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-row mt-3">
+                        <button class="btn btn-outline-primary" onclick="downloadMLResults()">
+                            <i class="fas fa-download me-2"></i>Download PDF
+                        </button>
+                    </div>
+
+                    <div class="result-card mt-3" id="triage-card" style="display:none;">
+                        <p class="result-card__label mb-2"><i class="fas fa-triangle-exclamation me-1"></i> Smart triage guardrail</p>
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <strong id="triage-level">Routine</strong>
+                            <span id="triage-badge" class="badge bg-success">Routine</span>
+                        </div>
+                        <ul id="triage-alerts" class="mb-0 mt-2 ps-3"></ul>
+                    </div>
+
+                    <div class="result-card mt-3" id="followup-card" style="display:none;">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <p class="result-card__label mb-0"><i class="fas fa-calendar-check me-1"></i> 3-day AI follow-up plan</p>
+                            <button class="btn btn-sm btn-outline-primary" type="button" onclick="generateFollowupPlan()">Regenerate</button>
+                        </div>
+                        <p id="followup-summary" class="text-muted small mt-2 mb-2"></p>
+                        <ul id="followup-tasks" class="mb-0 ps-3"></ul>
+                    </div>
+                </div>
+
+                <div id="no-results" class="empty-state text-center py-5 text-muted">
+                    <div class="empty-state__icon mb-3"><i class="fas fa-clipboard-question"></i></div>
+                    <h3 class="h5 mb-2">No prediction yet</h3>
+                    <p class="mb-0">Choose a disease, select symptoms, and generate the first report.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .symptom-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.95rem 1rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid transparent;
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .symptom-checkbox:hover {
+        transform: translateY(-2px);
+        border-color: rgba(26, 188, 156, 0.25);
+        background: rgba(26, 188, 156, 0.08);
+    }
+
+    .symptom-checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .symptom-checkbox label {
+        cursor: pointer;
+        margin: 0;
+        font-weight: 500;
+        flex: 1;
+    }
+</style>
+
+<script>
+    // Mock symptoms data - replace with actual data from your ML model
+    const mockSymptomsData = {
+        'default': [
+            'Fever', 'Cough', 'Fatigue', 'Headache', 'Sore Throat',
+            'Body Aches', 'Nausea', 'Dizziness', 'Shortness of Breath',
+            'Loss of Taste', 'Loss of Smell', 'Chest Pain', 'Chills',
+            'Runny Nose', 'Muscle Pain', 'Joint Pain', 'Weakness'
+        ]
+    };
+
+    let selectedSymptoms = [];
+    let currentDisease = '';
+    let lastIntakePayload = null;
+    let lastCasePayload = null;
+
+    const demoCases = {
+        diabetes: {
+            disease: 'Diabetes',
+            age: 52,
+            reportText: 'Age 52. Glucose 182 mg/dL. Frequent thirst, fatigue, blurred vision, and slow wound healing. Family history of diabetes.',
+            imageType: 'eyes'
+        },
+        respiratory: {
+            disease: 'Pneumonia',
+            age: 41,
+            reportText: 'Age 41. Fever 38.6 C, cough, shortness of breath, chest discomfort, and worsening fatigue over 3 days.',
+            imageType: 'eyes'
+        },
+        skin: {
+            disease: 'Melanoma',
+            age: 37,
+            reportText: 'Age 37. Irregular pigmented lesion with asymmetry, border changes, and recent growth noted on skin exam.',
+            imageType: 'skin'
+        }
+    };
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function () {
+        const diseaseSelect = document.getElementById('disease-select');
+        if (diseaseSelect && diseaseSelect.options.length > 0) {
+            currentDisease = diseaseSelect.value;
+            loadSymptoms(currentDisease);
+        }
+    });
+
+    // Disease selection change
+    document.getElementById('disease-select')?.addEventListener('change', function () {
+        currentDisease = this.value;
+        selectedSymptoms = [];
+        loadSymptoms(currentDisease);
+        hideResults();
+    });
+
+    function loadSymptoms(disease) {
+        const container = document.getElementById('symptoms-container');
+        // Use mock symptoms for now - TODO: replace with actual disease-specific symptoms from backend
+        const symptoms = mockSymptomsData['default'];
+
+        let html = '';
+        symptoms.forEach((symptom, index) => {
+            html += `
+            <div class="symptom-checkbox">
+                <input type="checkbox" id="symptom-${index}" value="${symptom}" 
+                       onchange="toggleSymptom('${symptom}')">
+                <label for="symptom-${index}">${symptom}</label>
+            </div>
+        `;
+        });
+
+        container.innerHTML = html;
+        updateSymptomCount();
+    }
+
+    function toggleSymptom(symptom) {
+        const index = selectedSymptoms.indexOf(symptom);
+        if (index > -1) {
+            selectedSymptoms.splice(index, 1);
+        } else {
+            selectedSymptoms.push(symptom);
+        }
+        updateSymptomCount();
+    }
+
+    function updateSymptomCount() {
+        const count = selectedSymptoms.length;
+        document.getElementById('symptom-count').textContent = `${count} selected`;
+    }
+
+    function setAnalyzeButtonLoading(isLoading) {
+        const button = document.getElementById('analyze-report-btn');
+        if (!button) return;
+
+        button.disabled = isLoading;
+        button.classList.toggle('is-loading', isLoading);
+        const spinner = button.querySelector('.btn-spinner');
+        if (spinner) {
+            spinner.style.display = isLoading ? 'inline-block' : 'none';
+        }
+        const label = button.querySelector('.btn-label');
+        if (label) {
+            label.textContent = isLoading ? 'Analyzing...' : 'Analyze report';
+        }
+    }
+
+    function showDemoToast(message, variant = 'success') {
+        const toastHost = document.getElementById('demo-toast');
+        if (!toastHost) return;
+
+        const toast = document.createElement('div');
+        toast.className = `demo-toast__item demo-toast__item--${variant}`;
+        toast.innerHTML = `
+            <i class="fas fa-circle-check me-2"></i>
+            <span>${message}</span>
+        `;
+        toastHost.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 20);
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 220);
+        }, 2600);
+    }
+
+    function loadDemoCase(caseKey) {
+        const preset = demoCases[caseKey];
+        if (!preset) return;
+
+        const reportText = document.getElementById('report-text');
+        const ageInput = document.getElementById('age-input');
+        const diseaseSelect = document.getElementById('disease-select');
+        const imageType = document.getElementById('case-image-type');
+        const resultBox = document.getElementById('report-intake-result');
+        const summaryCard = document.getElementById('case-summary-card');
+
+        if (reportText) reportText.value = preset.reportText;
+        if (ageInput) ageInput.value = preset.age;
+        if (diseaseSelect && Array.from(diseaseSelect.options).some(opt => opt.value === preset.disease)) {
+            diseaseSelect.value = preset.disease;
+            currentDisease = preset.disease;
+            loadSymptoms(currentDisease);
+        }
+        if (imageType) imageType.value = preset.imageType;
+
+        if (resultBox) {
+            resultBox.style.display = 'block';
+            resultBox.className = 'alert alert-info mt-3 mb-0';
+            resultBox.textContent = `Demo case loaded: ${caseKey}. Click Analyze report to generate the full workflow.`;
+        }
+
+        if (summaryCard) {
+            summaryCard.style.display = 'none';
+            summaryCard.innerHTML = '';
+        }
+
+        showDemoToast(`Loaded ${caseKey} demo case.`, 'success');
+    }
+
+    async function startJudgeDemo() {
+        const button = document.getElementById('start-demo-btn');
+        if (!button) return;
+
+        button.disabled = true;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Running demo...';
+
+        try {
+            loadDemoCase('diabetes');
+            await analyzeReportIntake();
+            await applyIntakeSuggestions();
+            await predictDisease();
+            showDemoToast('Judge demo completed end-to-end.', 'success');
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }
+    }
+
+    function renderCaseSummary(payload) {
+        const summaryCard = document.getElementById('case-summary-card');
+        if (!summaryCard) return;
+
+        const summaryText = payload.summary?.recommended_next_step || 'Continue monitoring and apply suggestions';
+        const imageAnalysis = payload.image_analysis?.success
+            ? `${payload.image_analysis.prediction} (${payload.image_analysis.confidence}% confidence)`
+            : payload.image_analysis?.supported === false
+                ? 'Image analysis unavailable in this environment'
+                : 'No image uploaded';
+        const topPreset = payload.top_hospital_preset
+            ? `${payload.top_hospital_preset.disease} · score ${payload.top_hospital_preset.score.toFixed(1)}`
+            : 'No ranked preset';
+
+        const decisionTrail = (payload.decision_trail || []).map(item => `<li>${item}</li>`).join('');
+
+        summaryCard.innerHTML = `
+            <div class="case-summary-card__header">
+                <div>
+                    <p class="case-summary-card__eyebrow mb-1">Case summary</p>
+                    <h3 class="case-summary-card__title mb-0">${payload.summary?.risk_level || 'Routine'} case overview</h3>
+                </div>
+                <span class="badge case-summary-card__badge">${payload.summary?.risk_level || 'Routine'}</span>
+            </div>
+            <div class="case-summary-grid mt-3">
+                <div class="case-summary-chip"><span>Next step</span><strong>${summaryText}</strong></div>
+                <div class="case-summary-chip"><span>Top preset</span><strong>${topPreset}</strong></div>
+                <div class="case-summary-chip"><span>Image</span><strong>${imageAnalysis}</strong></div>
+            </div>
+            <div class="case-summary-card__trail mt-3">
+                <strong class="d-block mb-2">Decision trail</strong>
+                <ul class="mb-0 ps-3">${decisionTrail || '<li>No explainability trail available yet.</li>'}</ul>
+            </div>
+        `;
+        summaryCard.style.display = 'block';
+    }
+
+    async function predictDisease() {
+        if (selectedSymptoms.length === 0) {
+            alert('Please select at least one symptom');
+            return;
+        }
+
+        // Show loading
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('no-results').style.display = 'none';
+        document.getElementById('results-container').style.display = 'none';
+
+        // Simulate API call - TODO: replace with actual ML prediction endpoint
+        setTimeout(() => {
+            // Mock data - replace with actual prediction from your ML model
+            const mockData = {
+                ml_prediction: {
+                    raw_probability: Math.random() * 80 + 10 // Random between 10-90
+                },
+                bayesian_analysis: {
+                    prior: Math.random() * 30 + 5, // Random between 5-35
+                    likelihood: Math.random() * 70 + 20, // Random between 20-90
+                    posterior: Math.random() * 70 + 15 // Random between 15-85
+                },
+                risk_assessment: {
+                    level: ['Low', 'Moderate', 'High'][Math.floor(Math.random() * 3)],
+                    description: 'Based on selected symptoms and ML analysis. This is mock data for demonstration.'
+                }
+            };
+
+            displayResults(mockData);
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+        }, 1500);
+    }
+
+    async function loadSymptoms(disease) {
+        const container = document.getElementById('symptoms-container');
+        container.innerHTML = '<p class="text-center text-muted py-3">Loading symptoms...</p>';
+        document.getElementById('symptom-count').textContent = '0 selected';
+
+        try {
+            const response = await fetch(`/api/ml/symptoms/${disease}`);
+            const data = await response.json();
+
+            if (!data.success) {
+                container.innerHTML = `<p class="text-danger text-center">Error: ${data.error}</p>`;
+                return;
+            }
+
+            const symptoms = data.symptoms; // Expecting list of {key: 'fever', name: 'Fever'}
+            let html = '';
+
+            if (symptoms.length === 0) {
+                html = '<p class="text-muted text-center">No symptoms found for this disease.</p>';
+            } else {
+                symptoms.forEach((symptom) => {
+                    html += `
+                    <div class="symptom-checkbox">
+                        <input type="checkbox" id="symptom-${symptom.key}" value="${symptom.key}" 
+                               onchange="toggleSymptom('${symptom.key}')">
+                        <label for="symptom-${symptom.key}">${symptom.name}</label>
+                    </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+
+        } catch (error) {
+            console.error('Error loading symptoms:', error);
+            container.innerHTML = '<p class="text-danger text-center">Failed to load symptoms. Please check if backend is running.</p>';
+        }
+    }
+
+    function toggleSymptom(symptomKey) {
+        const index = selectedSymptoms.indexOf(symptomKey);
+        if (index > -1) {
+            selectedSymptoms.splice(index, 1);
+        } else {
+            selectedSymptoms.push(symptomKey);
+        }
+        updateSymptomCount();
+    }
+
+    function updateSymptomCount() {
+        const count = selectedSymptoms.length;
+        document.getElementById('symptom-count').textContent = `${count} selected`;
+    }
+
+    // height updation 
+    function updateHeight(val) {
+        document.getElementById("height-value").innerText = val;
+        calculateBMI();
+    }
+
+    // weight updation
+    function updateWeight(val) {
+        document.getElementById("weight-value").innerText = val;
+        calculateBMI();
+    }
+
+    function calculateBMI() {
+        const h = document.getElementById("height-input").value / 100;
+        const w = document.getElementById("weight-input").value;
+
+        if (!h || !w) return;
+
+        const bmi = (w / (h * h)).toFixed(1);
+        document.getElementById("bmi-value").innerText = bmi;
+
+        let category = "Normal";
+        let badge = "bg-success";
+
+        if (bmi < 18.5) {
+            category = "Underweight";
+            badge = "bg-warning";
+        } else if (bmi < 25) {
+            category = "Normal";
+            badge = "bg-success";
+        } else if (bmi < 30) {
+            category = "Overweight";
+            badge = "bg-warning";
+        } else {
+            category = "Obese";
+            badge = "bg-danger";
+        }
+
+        const catEl = document.getElementById("bmi-category");
+        catEl.innerText = category;
+        catEl.className = `badge ${badge}`;
+    }
+
+    async function predictDisease() {
+        if (!currentDisease) {
+            alert('Please select a disease first');
+            return;
+        }
+
+        if (selectedSymptoms.length === 0) {
+            alert('Please select at least one symptom');
+            return;
+        }
+
+        const ageInput = document.getElementById('age-input');
+        const heightInput = document.getElementById('height-input');
+        const weightInput = document.getElementById('weight-input');
+        let age = null;
+        let height_cm = null;
+        let weight_kg = null;
+
+        if (ageInput && ageInput.value) {
+            age = parseInt(ageInput.value);
+            if (isNaN(age) || age < 1 || age > 120) {
+                alert('Please enter a valid age between 1 and 120');
+                return;
+            }
+        }
+        if (heightInput && heightInput.value) {
+            height_cm = parseFloat(heightInput.value);
+        }
+        if (weightInput && weightInput.value) {
+            weight_kg = parseFloat(weightInput.value);
+        }
+
+        // Show loading
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('no-results').style.display = 'none';
+        document.getElementById('results-container').style.display = 'none';
+
+        try {
+            const response = await fetch('/api/ml/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    disease: currentDisease,
+                    symptoms: selectedSymptoms,
+                    age: age,
+                    height_cm: height_cm,
+                    weight_kg: weight_kg
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                displayResults(data);
+                document.getElementById('results-container').style.display = 'block';
+            } else {
+                alert(`Prediction Error: ${data.error || 'Unknown error'}`);
+            }
+
+        } catch (error) {
+            console.error('Prediction error:', error);
+            alert('Failed to connect to the server. Please check your connection.');
+        } finally {
+            document.getElementById('loading').style.display = 'none';
+        }
+    }
+
+    function displayResults(data) {
+        // Map API response to UI
+        // ML Prediction
+        const ml = data.ml_prediction;
+        document.getElementById('ml-probability').textContent = ml.raw_probability + '%';
+
+        // Bayesian Analysis
+        const bayes = data.bayesian_analysis;
+
+        // Prior
+        document.getElementById('prior-value').textContent = bayes.prior + '%';
+        document.getElementById('prior-bar').style.width = bayes.prior + '%';
+
+        // Likelihood
+        document.getElementById('likelihood-value').textContent = bayes.likelihood + '%';
+        document.getElementById('likelihood-bar').style.width = bayes.likelihood + '%';
+
+        // Posterior
+        document.getElementById('posterior-value').textContent = bayes.posterior + '%';
+        document.getElementById('posterior-bar').style.width = bayes.posterior + '%';
+
+        // Risk Assessment
+        const risk = data.risk_assessment;
+        const riskBadge = document.getElementById('risk-badge');
+
+        riskBadge.textContent = risk.level + ' Risk';
+        riskBadge.className = `badge fs-6 py-2 px-3 bg-${risk.color}`; // API returns 'success', 'warning', 'danger'
+
+        document.getElementById('risk-description').textContent = risk.description;
+
+        // Store data for download function
+        window.lastMLResults = data;
+
+        // Missing Symptoms
+        const missing = ml.missing_symptoms || [];
+        const missingCard = document.getElementById('missing-symptoms-card');
+        const missingList = document.getElementById('missing-symptoms-list');
+
+        if (missing.length > 0) {
+            let html = '';
+            missing.forEach(item => {
+                html += `
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>${item.name}</span>
+                        <span class="badge bg-secondary rounded-pill">Impact: ${(item.weight * 100).toFixed(0)}%</span>
+                    </div>
+                `;
+            });
+            missingList.innerHTML = html;
+            missingCard.style.display = 'block';
+        } else {
+            missingCard.style.display = 'none';
+        }
+
+        runSmartTriage(data);
+        generateFollowupPlan(true);
+    }
+
+    async function analyzeReportIntake() {
+        const resultBox = document.getElementById('report-intake-result');
+        const fileInput = document.getElementById('report-file');
+        const imageInput = document.getElementById('case-image');
+        const imageTypeInput = document.getElementById('case-image-type');
+        const reportText = document.getElementById('report-text').value.trim();
+
+        const formData = new FormData();
+        if (fileInput.files && fileInput.files[0]) {
+            formData.append('report', fileInput.files[0]);
+        }
+        if (imageInput && imageInput.files && imageInput.files[0]) {
+            formData.append('image', imageInput.files[0]);
+            formData.append('image_type', imageTypeInput ? imageTypeInput.value : 'eyes');
+        }
+        if (reportText) {
+            formData.append('report_text', reportText);
+        }
+
+        if (!formData.has('report') && !formData.has('report_text') && !formData.has('image')) {
+            resultBox.className = 'alert alert-warning mt-3 mb-0';
+            resultBox.textContent = 'Please upload a report file, paste report text, or add an image first.';
+            resultBox.style.display = 'block';
+            return;
+        }
+
+        setAnalyzeButtonLoading(true);
+        resultBox.className = 'alert alert-info mt-3 mb-0';
+        resultBox.textContent = 'Analyzing report...';
+        resultBox.style.display = 'block';
+
+        try {
+            const response = await fetch('/api/ai/case-intake', {
+                method: 'POST',
+                body: formData
+            });
+            const payload = await response.json();
+
+            if (!response.ok || !payload.success) {
+                throw new Error(payload.error || 'Report intake failed');
+            }
+
+            lastCasePayload = payload;
+            lastIntakePayload = payload;
+            const suggestedDisease = payload.report_analysis?.suggested_disease || payload.suggestions?.suggested_disease || 'No disease detected';
+            const symptomCount = (payload.report_analysis?.matched_symptom_keys || payload.suggestions?.matched_symptom_keys || []).length;
+            const ageHint = payload.extracted_metrics?.age ? ` Age hint: ${payload.extracted_metrics.age}.` : '';
+            const topPreset = payload.top_hospital_preset;
+            const presetLine = topPreset
+                ? `<br><small class="d-block mt-2"><strong>Best hospital preset:</strong> ${topPreset.disease} · prevalence ${(topPreset.prevalence * 100).toFixed(1)}% · sensitivity ${(topPreset.sensitivity * 100).toFixed(1)}% · false positive ${(topPreset.false_positive * 100).toFixed(1)}%</small>`
+                : '';
+            const rankedPresets = (payload.hospital_presets || []).slice(0, 3);
+            const presetList = rankedPresets.length
+                ? `<div class="mt-2"><strong>Top matches:</strong><ul class="mb-0 ps-3">${rankedPresets.map(item => `<li>${item.disease} <span class="text-muted">(score ${item.score.toFixed(1)})</span></li>`).join('')}</ul></div>`
+                : '';
+            const imageAnalysis = payload.image_analysis?.success
+                ? `<div class="mt-2"><strong>Image result:</strong> ${payload.image_analysis.prediction} (${payload.image_analysis.confidence}% confidence)</div>`
+                : payload.image_analysis?.supported === false
+                    ? '<div class="mt-2 text-muted">Image prediction is unavailable in this environment.</div>'
+                    : '';
+            const decisionTrail = (payload.decision_trail || []).length
+                ? `<div class="mt-2"><strong>Decision trail:</strong><ul class="mb-0 ps-3">${payload.decision_trail.map(item => `<li>${item}</li>`).join('')}</ul></div>`
+                : '';
+
+            resultBox.className = 'alert alert-success mt-3 mb-0';
+            resultBox.innerHTML = `<strong>Case analysis complete.</strong> Suggested disease: ${suggestedDisease}. Matched symptoms: ${symptomCount}.${ageHint}${presetLine}${imageAnalysis}${presetList}${decisionTrail}`;
+            renderCaseSummary(payload);
+            showDemoToast(`Case analyzed. Suggested disease: ${suggestedDisease}.`, 'success');
+        } catch (error) {
+            resultBox.className = 'alert alert-danger mt-3 mb-0';
+            resultBox.textContent = `Report analysis failed: ${error.message}`;
+            const summaryCard = document.getElementById('case-summary-card');
+            if (summaryCard) summaryCard.style.display = 'none';
+            showDemoToast(`Report analysis failed: ${error.message}`, 'danger');
+        } finally {
+            setAnalyzeButtonLoading(false);
+        }
+    }
+
+    async function applyIntakeSuggestions() {
+        const resultBox = document.getElementById('report-intake-result');
+        if (!lastIntakePayload || !lastIntakePayload.success) {
+            resultBox.className = 'alert alert-warning mt-3 mb-0';
+            resultBox.textContent = 'Run report analysis first, then apply suggestions.';
+            resultBox.style.display = 'block';
+            return;
+        }
+
+        const suggestions = lastIntakePayload.suggestions || {};
+        const metrics = lastIntakePayload.extracted_metrics || {};
+        const diseaseSelect = document.getElementById('disease-select');
+        const topPreset = lastIntakePayload.top_hospital_preset || null;
+
+        if (suggestions.suggested_disease && diseaseSelect) {
+            const optionExists = Array.from(diseaseSelect.options).some(opt => opt.value === suggestions.suggested_disease);
+            if (optionExists) {
+                diseaseSelect.value = suggestions.suggested_disease;
+                currentDisease = suggestions.suggested_disease;
+                await loadSymptoms(currentDisease);
+            }
+        }
+
+        if (metrics.age) {
+            document.getElementById('age-input').value = metrics.age;
+        }
+
+        const matchedKeys = new Set(suggestions.matched_symptom_keys || []);
+        selectedSymptoms = [];
+        document.querySelectorAll('#symptoms-container input[type="checkbox"]').forEach((checkbox) => {
+            checkbox.checked = matchedKeys.has(checkbox.value);
+            if (checkbox.checked) {
+                selectedSymptoms.push(checkbox.value);
+            }
+        });
+        updateSymptomCount();
+
+        const presetNote = topPreset
+            ? ` Best hospital preset: ${topPreset.disease} (${(topPreset.prevalence * 100).toFixed(1)}% prevalence).`
+            : '';
+
+        resultBox.className = 'alert alert-success mt-3 mb-0';
+        resultBox.textContent = `Suggestions applied to disease, age, and symptom selection.${presetNote}`;
+        showDemoToast('Auto-filled disease, age, symptoms, and hospital preset hints from the report.', 'success');
+        if (lastCasePayload) {
+            renderCaseSummary(lastCasePayload);
+        }
+    }
+
+    async function runSmartTriage(data) {
+        const triageCard = document.getElementById('triage-card');
+        const triageLevel = document.getElementById('triage-level');
+        const triageBadge = document.getElementById('triage-badge');
+        const triageAlerts = document.getElementById('triage-alerts');
+
+        try {
+            const response = await fetch('/api/ai/triage', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    symptoms: selectedSymptoms,
+                    posterior_probability: (data?.bayesian_analysis?.posterior || 0) / 100
+                })
+            });
+
+            const triage = await response.json();
+            if (!response.ok || !triage.success) {
+                throw new Error(triage.error || 'Triage failed');
+            }
+
+            triageCard.style.display = 'block';
+            triageLevel.textContent = triage.level_text;
+
+            triageCard.classList.remove('triage--emergency', 'triage--urgent', 'triage--routine');
+
+            const levelToBadge = {
+                emergency: 'bg-danger',
+                urgent: 'bg-warning text-dark',
+                routine: 'bg-success'
+            };
+            triageBadge.className = `badge ${levelToBadge[triage.level] || 'bg-secondary'}`;
+            triageBadge.textContent = triage.level_text;
+
+            const levelToCard = {
+                emergency: 'triage--emergency',
+                urgent: 'triage--urgent',
+                routine: 'triage--routine'
+            };
+            triageCard.classList.add(levelToCard[triage.level] || 'triage--routine');
+
+            const alerts = triage.alerts || [];
+            const nextSteps = triage.next_steps || [];
+            const html = [];
+
+            alerts.forEach(item => {
+                html.push(`<li><strong>${item.title}:</strong> ${item.message}</li>`);
+            });
+            nextSteps.forEach(step => {
+                html.push(`<li>${step}</li>`);
+            });
+
+            triageAlerts.innerHTML = html.length ? html.join('') : '<li>No red flags detected.</li>';
+        } catch (error) {
+            triageCard.style.display = 'block';
+            triageLevel.textContent = 'Unavailable';
+            triageBadge.className = 'badge bg-secondary';
+            triageBadge.textContent = 'Unavailable';
+            triageAlerts.innerHTML = `<li>${error.message}</li>`;
+        }
+    }
+
+    async function generateFollowupPlan(autoRun = false) {
+        const followupCard = document.getElementById('followup-card');
+        const followupSummary = document.getElementById('followup-summary');
+        const followupTasks = document.getElementById('followup-tasks');
+
+        if (!window.lastMLResults) {
+            if (!autoRun) {
+                alert('Generate a prediction first to build a follow-up plan.');
+            }
+            return;
+        }
+
+        try {
+            const data = window.lastMLResults;
+            const age = document.getElementById('age-input')?.value ? parseInt(document.getElementById('age-input').value) : null;
+            const response = await fetch('/api/ai/followup-plan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    disease: data.disease,
+                    risk_level: data.risk_assessment?.level || 'Moderate',
+                    symptoms: selectedSymptoms,
+                    posterior_probability: (data.bayesian_analysis?.posterior || 0) / 100,
+                    language: 'english',
+                    age: age,
+                    image_result: lastCasePayload?.image_analysis || null
+                })
+            });
+
+            const plan = await response.json();
+            if (!response.ok || !plan.success) {
+                throw new Error(plan.error || 'Unable to generate follow-up plan');
+            }
+
+            followupCard.style.display = 'block';
+            followupSummary.textContent = plan.plan_summary || 'Follow-up plan generated.';
+
+            const items = (plan.tasks || []).map(task => {
+                const due = task.due_at ? new Date(task.due_at).toLocaleString() : 'Not scheduled';
+                return `<li><strong>${task.title}</strong> (${due}) - ${task.details}</li>`;
+            });
+            followupTasks.innerHTML = items.join('');
+        } catch (error) {
+            followupCard.style.display = 'block';
+            followupSummary.textContent = error.message;
+            followupTasks.innerHTML = '';
+        }
+    }
+
+    async function downloadMLResults() {
+        if (!window.lastMLResults) {
+            alert('Please predict disease first before downloading.');
+            return;
+        }
+
+        try {
+            const data = window.lastMLResults;
+            const ml = data.ml_prediction;
+            const bayes = data.bayesian_analysis;
+            const risk = data.risk_assessment;
+
+            const response = await fetch('/download-ml-results', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    disease_name: data.disease,
+                    ml_probability: ml.raw_probability / 100, // Endpoint expects float 0-1
+                    prior_probability: bayes.prior / 100,
+                    likelihood: bayes.likelihood / 100,
+                    posterior_probability: bayes.posterior / 100,
+                    risk_level: risk.level + ' Risk',
+                    missing_symptoms: ml.missing_symptoms || []
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error('Download failed');
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ml_prediction_report_${new Date().getTime()}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error('Download error:', error);
+            alert('Error downloading PDF: ' + error.message);
+        }
+    }
+
+    function hideResults() {
+        document.getElementById('results-container').style.display = 'none';
+        document.getElementById('no-results').style.display = 'block';
+    }
+</script>
+{% endblock %}

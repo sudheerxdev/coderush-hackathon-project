@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Connect With Us{% endblock %}
+
+
+{% block content %}
+<section class="page-hero animate-fade-in mb-4 mb-lg-5">
+    <span class="eyebrow-pill mb-3"><i class="fas fa-sparkles me-2"></i>Support and collaboration</span>
+    <h1 class="display-5 fw-bold mb-3">Connect With Us</h1>
+    <p class="lead page-hero__lead mb-0">Questions, bug reports, ideas, or partnership requests. Reach out through the channels below.</p>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <div class="contact-stack">
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--blue">
+                            <i class="fas fa-envelope fa-lg"></i>
+                        </div>
+                        <div class="contact-item__body">
+                            <h3 class="h5 mb-1">Email Us</h3>
+                            <p class="text-muted mb-3">For general inquiries and support</p>
+                            <a href="mailto:yadavsudheer20072005@gmail.com" class="btn btn-outline-primary">yadavsudheer20072005@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--dark">
+                            <i class="fab fa-github fa-lg"></i>
+                        </div>
+                        <div class="contact-item__body">
+                            <h3 class="h5 mb-1">Open Source</h3>
+                            <p class="text-muted mb-3">Contribute to our project on GitHub</p>
+                            <a href="https://github.com/sudheerxdev/Disease-prediction-v2" target="_blank" rel="noopener" class="btn btn-outline-dark">View Repo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <h3 class="mb-2">Follow us</h3>
+                <p class="text-muted mb-4">Stay updated with project news and future releases.</p>
+
+                <div class="d-grid gap-3">
+                    <a href="https://www.linkedin.com/in/sudheercodec/" target="_blank" rel="noopener" class="contact-link-card">
+                        <span class="contact-link-card__icon contact-link-card__icon--blue">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </span>
+                        <span>
+                            <strong class="d-block">LinkedIn</strong>
+                            <small class="text-muted">Disease Prediction</small>
+                        </span>
+                    </a>
+
+                    <a href="/connect" class="contact-link-card">
+                        <span class="contact-link-card__icon contact-link-card__icon--dark">
+                            <i class="fas fa-comments fa-lg"></i>
+                        </span>
+                        <span>
+                            <strong class="d-block">Connect page</strong>
+                            <small class="text-muted">Same contact details in a dedicated route</small>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

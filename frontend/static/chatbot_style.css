@@ -1,0 +1,7 @@
+/* Shared chatbot styles placeholder.
+   The widget currently ships its core styles inline, but this file keeps the
+   stylesheet import valid and gives us a single place for future overrides. */
+
+body.show-chatbot .chatbot-toggler {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}

@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero animate-fade-in mb-4 mb-lg-5">
+    <span class="eyebrow-pill mb-3"><i class="fas fa-signal me-2"></i>Roadmap</span>
+    <h1 class="display-5 fw-bold mb-3">Project Scalability & Future Scope</h1>
+    <p class="lead page-hero__lead mb-3">From a single-calculator demo to a clinical decision support platform with multi-input reasoning, live data, and cloud-native deployment.</p>
+    <div class="hero-metrics mt-3">
+        <div class="metric-card">
+            <span class="metric-card__label">Current</span>
+            <strong>Bayesian calculator</strong>
+        </div>
+        <div class="metric-card">
+            <span class="metric-card__label">Next</span>
+            <strong>Multi-test reasoning</strong>
+        </div>
+        <div class="metric-card">
+            <span class="metric-card__label">Target</span>
+            <strong>Cloud-ready platform</strong>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <span class="section-chip section-chip--accent mb-3">Clinical value</span>
+                <h2 class="h5 mb-2">Decision support, not just a demo</h2>
+                <p class="mb-0 text-muted">The project already demonstrates Bayes’ theorem. The next step is to turn that math into a workflow clinicians and students can actually use.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <span class="section-chip mb-3">Product direction</span>
+                <h2 class="h5 mb-2">Explainable AI layer</h2>
+                <p class="mb-0 text-muted">Blend probabilistic reasoning with model output, symptom ranking, and transparent explanations for every recommendation.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card page-card h-100">
+            <div class="card-body p-4">
+                <span class="section-chip section-chip--soft mb-3">Deployment</span>
+                <h2 class="h5 mb-2">Built for cloud scaling</h2>
+                <p class="mb-0 text-muted">Container-first architecture, stateless APIs, and caching make the app ready for managed hosting or Kubernetes environments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="card-title h4 mb-3">1. Introduction</h2>
+                <p class="card-text">The <strong>Disease Probability Project</strong> is a Bayesian post-test probability calculator built to estimate disease likelihood from test results. It translates a core statistical concept into a practical medical-style workflow.</p>
+                <p class="card-text mb-0">Today it functions as a focused educational demo. With the right product and architecture upgrades, it can become a full clinical insights platform: input multiple signals, explain the result, and support high-volume usage in the cloud.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="card-title h4 mb-3">Why it scales</h2>
+                <div class="contact-stack">
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--blue"><i class="fas fa-cubes"></i></div>
+                        <div class="contact-item__body"><strong class="d-block">Modular by design</strong><span class="text-muted">Routes, templates, prediction logic, and ML components can evolve independently.</span></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--dark"><i class="fas fa-chart-line"></i></div>
+                        <div class="contact-item__body"><strong class="d-block">Data-aware</strong><span class="text-muted">The workflow can absorb live datasets, historical trends, and risk priors from hospitals or research pipelines.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card page-card mb-4">
+    <div class="card-body p-4 p-lg-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+            <div>
+                <p class="section-kicker mb-1">2. Functional Scalability</p>
+                <h2 class="card-title h4 mb-0">Make the calculator clinically useful</h2>
+            </div>
+            <span class="section-chip">User-facing upgrades</span>
+        </div>
+
+        <div class="accordion" id="functionalAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="12" y1="16" x2="12" y2="12"></line><line x1="8" y1="12" x2="8" y2="8"></line><line x1="16" y1="12" x2="16" y2="8"></line></svg>
+                        Multi-test and multi-symptom reasoning
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#functionalAccordion">
+                    <div class="accordion-body">
+                        <strong>What:</strong> Combine symptoms, multiple tests, and patient context in one workflow instead of a single input.
+                        <br><br>
+                        <strong>How:</strong> Use Bayesian networks or weighted scoring to update probabilities as each new signal is added.
+                        <br><br>
+                        <strong>Impact:</strong> Produces a much more realistic assessment and gives the demo a stronger clinical narrative.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                         <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        Real-time hospital data integration
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#functionalAccordion">
+                    <div class="accordion-body">
+                        <strong>What:</strong> Replace static sample data with updated hospital or research data.
+                        <br><br>
+                        <strong>How:</strong> Add a database layer and scheduled ingestion jobs to clean, normalize, and version new records.
+                        <br><br>
+                        <strong>Impact:</strong> Keeps priors relevant, supports regional variation, and improves trust in the results.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        Explainable analytics and learning tools
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#functionalAccordion">
+                    <div class="accordion-body">
+                        <strong>What:</strong> Show why the model made a certain decision, not just the final score.
+                        <br><br>
+                        <strong>How:</strong> Add probability breakdowns, symptom contribution charts, and step-by-step Bayes walkthroughs.
+                        <br><br>
+                        <strong>Impact:</strong> Turns the app into a learning tool that is also easy to demo during a hackathon pitch.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card page-card mb-4">
+    <div class="card-body p-4 p-lg-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+            <div>
+                <p class="section-kicker mb-1">3. Technical Scalability</p>
+                <h2 class="card-title h4 mb-0">Make the platform production-ready</h2>
+            </div>
+            <span class="section-chip section-chip--accent">Engineering plan</span>
+        </div>
+
+        <div class="accordion" id="technicalAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="techHeadingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#techCollapseOne">
+                        <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                        Cloud deployment and multi-user support
+                    </button>
+                </h2>
+                <div id="techCollapseOne" class="accordion-collapse collapse show" data-bs-parent="#technicalAccordion">
+                    <div class="accordion-body">
+                        Containerize the application with Docker, deploy it behind a reverse proxy, and scale it horizontally on AWS, Azure, or any managed platform.
+                        Add Redis caching for repeated calculations and a load balancer for consistent traffic handling.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="techHeadingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#techCollapseTwo">
+                         <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        Modular architecture and API-first design
+                    </button>
+                </h2>
+                <div id="techCollapseTwo" class="accordion-collapse collapse" data-bs-parent="#technicalAccordion">
+                    <div class="accordion-body">
+                        Split calculations, data ingestion, authentication, and UI rendering into separate layers. Expose a REST API so other apps or mobile clients can reuse the engine.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="techHeadingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#techCollapseThree">
+                        <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.5c0-1.5-1-2-2-2s-2 .5-2 2c0 1.5 1 2 2 2s2-.5 2-2z"></path><path d="M12.5 5.5c0-1.5-1-2-2-2s-2 .5-2 2c0 1.5 1 2 2 2s2-.5 2-2z"></path><path d="M4.5 19.5c0-1.5-1-2-2-2s-2 .5-2 2c0 1.5 1 2 2 2s2-.5 2-2z"></path><path d="M15 8.27A2.99 2.99 0 0 0 12.5 6c-1.66 0-3 1.34-3 3s1.34 3 3 3a2.99 2.99 0 0 0 2.5-1.73"></path><path d="M8.27 15A2.99 2.99 0 0 0 6 12.5c-1.66 0-3 1.34-3 3s1.34 3 3 3a2.99 2.99 0 0 0 2.27-5Z"></path><path d="m12.5 18 3.5-3.5"></path><path d="m18 12.5-3.5-3.5"></path></svg>
+                        Machine learning integration
+                    </button>
+                </h2>
+                <div id="techCollapseThree" class="accordion-collapse collapse" data-bs-parent="#technicalAccordion">
+                    <div class="accordion-body">
+                        Train models on historical outcomes to estimate priors, detect patterns, and assist the Bayesian workflow. Use ML as a support layer, not a black box replacement.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="card-title h4 mb-3">4. Delivery roadmap</h2>
+                <div class="contact-stack">
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--blue">1</div>
+                        <div class="contact-item__body"><strong class="d-block">Short term</strong><span class="text-muted">Finish visual consistency, polish result panels, and keep the app demo-friendly for a hackathon submission.</span></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--dark">2</div>
+                        <div class="contact-item__body"><strong class="d-block">Medium term</strong><span class="text-muted">Add persistent storage, analytics, and improved explanations for each prediction.</span></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item__icon contact-item__icon--blue">3</div>
+                        <div class="contact-item__body"><strong class="d-block">Long term</strong><span class="text-muted">Move to a scalable cloud deployment with APIs, monitoring, and role-based workflows.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card page-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="card-title h4 mb-3">5. Conclusion</h2>
+                <p class="card-text">This project can evolve from a focused educational calculator into a multi-feature clinical reasoning platform. The fastest path to impact is to improve explainability, support multiple signals, and deploy it in a cloud-ready architecture.</p>
+                <p class="card-text mb-0">That combination makes the product more credible in a hackathon setting and more useful as a real-world prototype for healthcare analytics.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
