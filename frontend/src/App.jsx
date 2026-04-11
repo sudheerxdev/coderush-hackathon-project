@@ -42,6 +42,31 @@ const featureCards = [
   },
 ];
 
+const fallbackDiseases = [
+  { key: 'diabetes', name: 'Diabetes' },
+  { key: 'hypertension', name: 'Hypertension' },
+  { key: 'covid19', name: 'Covid19' },
+  { key: 'heart_disease', name: 'Heart Disease' },
+  { key: 'influenza', name: 'Influenza' },
+  { key: 'malaria', name: 'Malaria' },
+  { key: 'diabetes_type_2', name: 'Diabetes Type 2' },
+  { key: 'breast_cancer', name: 'Breast Cancer' },
+  { key: 'lung_cancer', name: 'Lung Cancer' },
+  { key: 'colorectal_cancer', name: 'Colorectal Cancer' },
+  { key: 'prostate_cancer', name: 'Prostate Cancer' },
+  { key: 'stroke', name: 'Stroke' },
+  { key: 'pneumonia', name: 'Pneumonia' },
+  { key: 'tuberculosis', name: 'Tuberculosis' },
+  { key: 'hepatitis_b', name: 'Hepatitis B' },
+  { key: 'hepatitis_c', name: 'Hepatitis C' },
+  { key: 'hiv_aids', name: 'HIV AIDS' },
+  { key: 'alzheimers_disease', name: 'Alzheimers Disease' },
+  { key: 'parkinsons_disease', name: 'Parkinsons Disease' },
+  { key: 'multiple_sclerosis', name: 'Multiple Sclerosis' },
+  { key: 'epilepsy', name: 'Epilepsy' },
+  { key: 'asthma', name: 'Asthma' },
+];
+
 function App() {
   return (
     <BrowserRouter>
@@ -191,7 +216,7 @@ function CaseStudioPage() {
       })
       .catch(() => {
         if (active) {
-          setDiseases([{ key: 'diabetes', name: 'Diabetes' }, { key: 'pneumonia', name: 'Pneumonia' }]);
+          setDiseases(fallbackDiseases);
           setDisease('Diabetes');
         }
       })
