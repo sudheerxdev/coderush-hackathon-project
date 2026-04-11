@@ -21,6 +21,7 @@ tensorflow==2.14.0
 pillow==10.0.1
 
 # AI Integration
+Authlib==1.3.2
 google-generativeai==0.3.0
 
 # API and Serialization
