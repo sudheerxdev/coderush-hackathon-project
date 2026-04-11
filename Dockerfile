@@ -58,7 +58,7 @@ EXPOSE 5000
 
 # Run Gunicorn
 CMD ["gunicorn", \
-    "--workers=4", \
+    "--workers=1", \
     "--worker-class=gevent", \
     "--bind=0.0.0.0:5000", \
     "--timeout=120", \

@@ -21,15 +21,28 @@ import os
 from PIL import Image
 from flask import Blueprint, request, jsonify
 
-try:
-    import tensorflow as tf
-    TF_AVAILABLE = True
-except ImportError:
-    tf = None
-    TF_AVAILABLE = False
+tf = None
+TF_AVAILABLE = None
 
-# Suppress TensorFlow logging
-os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+
+def _load_tensorflow():
+    global tf, TF_AVAILABLE
+
+    if TF_AVAILABLE is True and tf is not None:
+        return tf
+
+    os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+
+    try:
+        import tensorflow as tensorflow_module
+
+        tf = tensorflow_module
+        TF_AVAILABLE = True
+        return tf
+    except ImportError:
+        tf = None
+        TF_AVAILABLE = False
+        return None
 
 predict_disease_type_bp = Blueprint("disease-type", __name__)
 
@@ -85,7 +98,8 @@ TFLITE_MODEL_CACHE = {}
 
 # loads keras model in the KERAS_MODEL_CACHE (for eye disease prediction)
 def load_keras_model(model_type):
-    if not TF_AVAILABLE:
+    tensorflow_module = _load_tensorflow()
+    if not tensorflow_module:
         raise RuntimeError(
             "TensorFlow is not installed in this environment. The eye disease model is unavailable."
         )
@@ -97,14 +111,15 @@ def load_keras_model(model_type):
         if not os.path.exists(path):
             raise FileNotFoundError(f"Model not found: {path}")
 
-        KERAS_MODEL_CACHE[model_type] = tf.keras.models.load_model(
+        KERAS_MODEL_CACHE[model_type] = tensorflow_module.keras.models.load_model(
             path, compile=False
         )
     return KERAS_MODEL_CACHE[model_type]
 
 # loads tflite model in the TFLITE_MODEL_CACHE(for skin disease prediction)
 def load_tflite_model(model_type):
-    if not TF_AVAILABLE:
+    tensorflow_module = _load_tensorflow()
+    if not tensorflow_module:
         raise RuntimeError(
             "TensorFlow is not installed in this environment. The skin disease model is unavailable."
         )
@@ -116,7 +131,7 @@ def load_tflite_model(model_type):
         if not os.path.exists(path):
             raise FileNotFoundError(f"Model not found: {path}")
 
-        interpreter = tf.lite.Interpreter(model_path=path)
+        interpreter = tensorflow_module.lite.Interpreter(model_path=path)
         interpreter.allocate_tensors()
 
         TFLITE_MODEL_CACHE[model_type] = {
@@ -128,7 +143,8 @@ def load_tflite_model(model_type):
 
 # preprocesses image for model input
 def preprocess_image(file, model_type):
-    if not TF_AVAILABLE:
+    tensorflow_module = _load_tensorflow()
+    if not tensorflow_module:
         raise RuntimeError(
             "TensorFlow is not installed in this environment. Image prediction is unavailable."
         )
@@ -143,7 +159,7 @@ def preprocess_image(file, model_type):
     img_array = np.expand_dims(img_array, axis=0)
 
     # ResNet-style normalization (works for both models)
-    img_array = tf.keras.applications.resnet50.preprocess_input(img_array)
+    img_array = tensorflow_module.keras.applications.resnet50.preprocess_input(img_array)
     return img_array
 
 # runs and predicts output for keras model
@@ -173,7 +189,7 @@ def run_tflite_inference(model_type, img_array):
 #  Main prediction route
 @predict_disease_type_bp.route("/predict", methods=["POST"])
 def predict():
-    if not TF_AVAILABLE:
+    if not _load_tensorflow():
         return jsonify({
             "error": "Image disease prediction is unavailable in this local environment because TensorFlow is not installed.",
             "supported": False,
