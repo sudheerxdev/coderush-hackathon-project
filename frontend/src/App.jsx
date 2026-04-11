@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { FaBolt, FaBrain, FaChevronRight, FaFlask, FaHeartbeat, FaLayerGroup, FaPlay, FaStethoscope, FaShieldAlt, FaUserMd } from 'react-icons/fa';
-import { analyzeCase, generateFollowupPlan, loadDiseases, loadSymptoms, predictDisease, runTriage } from './lib/api';
+import { API_BASE, BACKEND_APP_URL, analyzeCase, generateFollowupPlan, loadDiseases, loadSymptoms, predictDisease, runTriage } from './lib/api';
 
 const demoCases = {
   diabetes: {
@@ -49,6 +49,8 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/case-studio" element={<CaseStudioPage />} />
+          <Route path="/doctor-dashboard" element={<DoctorDashboardPage />} />
+          <Route path="/patient-dashboard" element={<PatientDashboardPage />} />
           <Route path="/features" element={<FeaturesPage />} />
           <Route path="/roadmap" element={<RoadmapPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -87,6 +89,8 @@ function Shell({ children }) {
         <nav className="nav-links">
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/case-studio">Case Studio</NavLink>
+          <NavLink to="/doctor-dashboard">Doctor Dashboard</NavLink>
+          <NavLink to="/patient-dashboard">Patient Dashboard</NavLink>
           <NavLink to="/features">Features</NavLink>
           <NavLink to="/roadmap">Roadmap</NavLink>
           <NavLink to="/contact">Contact</NavLink>
@@ -492,6 +496,100 @@ function ContactPage() {
           </Card>
           <Card title="Submission tip" icon={FaStethoscope}>
             Add a 30 to 60 second video and a screenshot of the case-studio page to maximize judge recall.
+          </Card>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function DoctorDashboardPage() {
+  const [dashboard, setDashboard] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE}/api/doctor/dashboard`)
+      .then(async (response) => {
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(payload.message || payload.error || 'Failed to load doctor dashboard');
+        }
+        return payload;
+      })
+      .then((payload) => {
+        if (!active) return;
+        setDashboard(payload.data || null);
+      })
+      .catch((fetchError) => {
+        if (active) setError(fetchError.message);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <div className="page-grid page-grid--single">
+      <section className="hero-card">
+        <SectionHeading kicker="Doctor dashboard" title="Clinical overview for reviewers and clinicians" />
+        <div className="hero-actions">
+          <a className="primary-btn" href={`${BACKEND_APP_URL}/doctor-dashboard`} target="_blank" rel="noreferrer">
+            Open Render dashboard <FaChevronRight />
+          </a>
+          <a className="secondary-btn" href={`${BACKEND_APP_URL}/api/doctor/dashboard`} target="_blank" rel="noreferrer">
+            View dashboard JSON
+          </a>
+        </div>
+
+        {error ? <div className="banner banner--error">{error}</div> : null}
+
+        {dashboard ? (
+          <div className="metric-row">
+            <Metric label="Patients" value={dashboard.total_patients ?? 0} />
+            <Metric label="New cases" value={dashboard.new_cases ?? 0} />
+            <Metric label="High risk" value={dashboard.high_risk_count ?? 0} />
+            <Metric label="Critical" value={dashboard.critical_risk_count ?? 0} />
+          </div>
+        ) : (
+          <p className="muted-text">Loading live doctor dashboard data from the backend.</p>
+        )}
+
+        {dashboard?.risk_distribution ? (
+          <div className="roadmap-grid">
+            {Object.entries(dashboard.risk_distribution).map(([level, item]) => (
+              <Card key={level} title={level.toUpperCase()} icon={FaHeartbeat}>
+                {item.count} cases · {item.percentage}%
+              </Card>
+            ))}
+          </div>
+        ) : null}
+      </section>
+    </div>
+  );
+}
+
+function PatientDashboardPage() {
+  return (
+    <div className="page-grid page-grid--single">
+      <section className="hero-card">
+        <SectionHeading kicker="Patient dashboard" title="Personal health tracking and history" />
+        <div className="hero-actions">
+          <a className="primary-btn" href={`${BACKEND_APP_URL}/patient-dashboard`} target="_blank" rel="noreferrer">
+            Open backend patient dashboard <FaChevronRight />
+          </a>
+          <a className="secondary-btn" href={`${BACKEND_APP_URL}/login?tab=signin`} target="_blank" rel="noreferrer">
+            Sign in on Render
+          </a>
+        </div>
+
+        <div className="roadmap-grid">
+          <Card title="What appears here" icon={FaUserMd} accent>
+            Prediction history, risk breakdown, and the most recent disease summaries for the logged-in patient.
+          </Card>
+          <Card title="Why it opens externally" icon={FaStethoscope}>
+            The backend dashboard uses Flask session login, so the live version is served from Render.
           </Card>
         </div>
       </section>

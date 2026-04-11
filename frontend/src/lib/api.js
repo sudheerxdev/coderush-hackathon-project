@@ -1,4 +1,11 @@
-export const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const DEFAULT_BACKEND_URL = 'https://coderush-hackathon-project.onrender.com';
+const isLocalhost =
+  typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+
+export const BACKEND_APP_URL =
+  import.meta.env.VITE_BACKEND_APP_URL || (isLocalhost ? 'http://127.0.0.1:5000' : DEFAULT_BACKEND_URL);
+
+export const API_BASE = import.meta.env.VITE_API_BASE_URL || (isLocalhost ? '' : DEFAULT_BACKEND_URL);
 
 async function requestJson(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
